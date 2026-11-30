@@ -3,13 +3,13 @@ EECE 2140 Computing Fundamentals for Engineers
 Project: Solar Panel and Battery System
 File: battery.h
 Names: Advaith Nair, Jailen Patel
-Date: November 21, 2026
+Date: November 29, 2026
+Battery class: tracks charge within capacity, minimum, and rate limits.
 */
 
 #ifndef BATTERY_H
 #define BATTERY_H
 
-// Owner: Jailen Patel
 class Battery
 {
 private:
@@ -24,7 +24,9 @@ public:
     double charge(double amountKWh);
     double discharge(double amountKWh);
     double getCharge() const;
-    double getPercent() const;
+    double getCapacity() const;
+    double getMinPercent() const;
+    double getMaxRate() const;
     void reset();
     void print() const;
 };
