@@ -3,22 +3,21 @@ EECE 2140 Computing Fundamentals for Engineers
 Project: Solar Panel and Battery System
 File: energy_manager.cpp
 Names: Advaith Nair, Jailen Patel
-Date: November 21, 2026
+Date: November 29, 2026
+HourResult struct and EnergyManager class: hour-by-hour energy routing.
 */
 
 #include "energy_manager.h"
 
 using namespace std;
 
-// Routes the energy for each hour in the order from the project plan.
-// Steps 1 to 3 (solar covers demand) are done.
-// TODO: steps 4 and 5, where the battery and then the grid cover a shortfall.
+// T5, Advaith and Jailen: routes the energy for each hour in the order from the project plan
 bool EnergyManager::runSimulation(const SolarPanel& panel, Battery& battery,
                                   const LoadProfile& load, int hours)
 {
     results.clear();
 
-    if (panel.getHours() < hours || load.getHours() < hours)
+    if (hours <= 0 || panel.getHours() < hours || load.getHours() < hours)
     {
         return false;
     }
@@ -29,6 +28,7 @@ bool EnergyManager::runSimulation(const SolarPanel& panel, Battery& battery,
     {
         HourResult result;
         double extra;
+        double shortfall;
 
         result.hour = h;
         result.solarKWh = panel.energyAt(h);
@@ -53,10 +53,18 @@ bool EnergyManager::runSimulation(const SolarPanel& panel, Battery& battery,
         }
         else
         {
-            // Solar covers part of the home. Steps 4 and 5 are not written yet.
+            // Solar covers part of the home
             result.solarToHome = result.solarKWh;
+            shortfall = result.demandKWh - result.solarKWh;
+
+            // Step 4: the battery covers as much of the gap as it can
+            result.batteryToHome = battery.discharge(shortfall);
+
+            // Step 5: the grid covers the rest
+            result.gridToHome = shortfall - result.batteryToHome;
         }
 
+        // Step 6: save the hour with the battery charge at the end of the hour
         result.batteryChargeKWh = battery.getCharge();
         results.push_back(result);
     }
@@ -64,16 +72,13 @@ bool EnergyManager::runSimulation(const SolarPanel& panel, Battery& battery,
     return true;
 }
 
+// T5, Advaith and Jailen: results of the last run
 const vector<HourResult>& EnergyManager::getResults() const
 {
     return results;
 }
 
-// Checks that energy in equals energy out for every hour, within tolerance.
-// In:  solar + battery to home + grid to home
-// Out: demand + solar to battery + solar to grid
-// TODO: call this from taskRun24Hour once shortfall hours are handled,
-// and add tests for it in tests.cpp.
+// T5, Jailen: checks that energy in equals energy out for every hour, within tolerance
 bool EnergyManager::checkBalance(double tolerance) const
 {
     for (int h = 0; h < static_cast<int>(results.size()); h++)
@@ -91,4 +96,10 @@ bool EnergyManager::checkBalance(double tolerance) const
     }
 
     return true;
+}
+
+// T1 to T4, Advaith: clears old results when the inputs or settings change
+void EnergyManager::clear()
+{
+    results.clear();
 }

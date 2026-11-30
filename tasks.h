@@ -3,7 +3,8 @@ EECE 2140 Computing Fundamentals for Engineers
 Project: Solar Panel and Battery System
 File: tasks.h
 Names: Advaith Nair, Jailen Patel
-Date: November 21, 2026
+Date: November 29, 2026
+SimulationState and one function per menu option (T1 to T9).
 */
 
 #ifndef TASKS_H
@@ -26,7 +27,6 @@ struct SimulationState
     Report report;
 };
 
-// One function per menu option. The owner of each task is listed in tasks.cpp.
 void taskLoadSunlight(SimulationState& state);
 void taskLoadDemand(SimulationState& state);
 void taskSetupPanel(SimulationState& state);

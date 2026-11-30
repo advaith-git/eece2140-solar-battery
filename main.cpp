@@ -3,7 +3,8 @@ EECE 2140 Computing Fundamentals for Engineers
 Project: Solar Panel and Battery System
 File: main.cpp
 Names: Advaith Nair, Jailen Patel
-Date: November 21, 2026
+Date: November 29, 2026
+Menu and switch statement.
 */
 
 #include <iostream>
@@ -13,7 +14,7 @@ Date: November 21, 2026
 
 using namespace std;
 
-// Owner: Advaith Nair
+// Menu, Advaith: prints the menu options
 void printMenu()
 {
     cout << endl;
@@ -32,6 +33,7 @@ void printMenu()
     cout << "Choose an option: ";
 }
 
+// Menu, Advaith: runs the menu loop and calls one task per option
 int main()
 {
 SimulationState state;
