@@ -3,7 +3,8 @@ EECE 2140 Computing Fundamentals for Engineers
 Project: Solar Panel and Battery System
 File: solar_panel.h
 Names: Advaith Nair, Jailen Patel
-Date: November 21, 2026
+Date: November 29, 2026
+SolarPanel class: turns hourly sunlight into energy output.
 */
 
 #ifndef SOLAR_PANEL_H
@@ -11,7 +12,6 @@ Date: November 21, 2026
 
 #include <vector>
 
-// Owner: Advaith Nair
 class SolarPanel
 {
 private:

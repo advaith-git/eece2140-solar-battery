@@ -3,21 +3,28 @@ EECE 2140 Computing Fundamentals for Engineers
 Project: Solar Panel and Battery System
 File: input_reader.cpp
 Names: Advaith Nair, Jailen Patel
-Date: November 21, 2026
+Date: November 29, 2026
+CSV reading and input prompts.
 */
 
 #include <iostream>
 #include <fstream>
 #include <sstream>
 #include <limits>
+#include <cstdlib>
 #include "input_reader.h"
 
 using namespace std;
 
-// Reads a two-column CSV file (hour,value) with one header line.
-// Checks that the file opens, every row has two numbers, hours run
-// 0, 1, 2, ... in order, values are not negative, and the file holds
-// at least 24 hours. Returns false and fills errorMessage on a problem.
+// T1 and T2, Advaith: true if the stream has nothing left but spaces
+bool onlySpacesLeft(stringstream& stream)
+{
+    string extra;
+
+    return !(stream >> extra);
+}
+
+// T1 and T2, Advaith: reads a two-column CSV file (hour,value) with one header line and checks every row
 bool readHourlyCsv(const string& filename, vector<double>& values, string& errorMessage)
 {
     ifstream inFile;
@@ -62,7 +69,8 @@ bool readHourlyCsv(const string& filename, vector<double>& values, string& error
         stringstream hourStream(hourText);
         stringstream valueStream(valueText);
 
-        if (!(hourStream >> hour) || !(valueStream >> value))
+        if (!(hourStream >> hour) || !(valueStream >> value)
+            || !onlySpacesLeft(hourStream) || !onlySpacesLeft(valueStream))
         {
             errorMessage = "Line " + to_string(lineNumber) + ": missing or non-numeric value.";
             return false;
@@ -95,7 +103,7 @@ bool readHourlyCsv(const string& filename, vector<double>& values, string& error
     return true;
 }
 
-// Prompts until the user enters a number between minValue and maxValue.
+// T3, T4, T9, Advaith: prompts until the user enters a number between minValue and maxValue
 double promptDouble(const string& prompt, double minValue, double maxValue)
 {
     double value;
@@ -110,8 +118,30 @@ double promptDouble(const string& prompt, double minValue, double maxValue)
             return value;
         }
 
+        if (cin.eof())
+        {
+            cout << endl << "Input ended. Exiting." << endl;
+            exit(0);
+        }
+
         cout << "Please enter a number from " << minValue << " to " << maxValue << "." << endl;
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
     }
+}
+
+// T1, T2, T8, Advaith: reads one line of text, exits cleanly if input has ended
+string promptLine(const string& prompt)
+{
+    string text;
+
+    cout << prompt;
+
+    if (!getline(cin, text))
+    {
+        cout << endl << "Input ended. Exiting." << endl;
+        exit(0);
+    }
+
+    return text;
 }

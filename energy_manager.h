@@ -3,7 +3,8 @@ EECE 2140 Computing Fundamentals for Engineers
 Project: Solar Panel and Battery System
 File: energy_manager.h
 Names: Advaith Nair, Jailen Patel
-Date: November 21, 2026
+Date: November 29, 2026
+HourResult struct and EnergyManager class: hour-by-hour energy routing.
 */
 
 #ifndef ENERGY_MANAGER_H
@@ -14,9 +15,7 @@ Date: November 21, 2026
 #include "battery.h"
 #include "load_profile.h"
 
-// Owner: Advaith Nair and Jailen Patel
-
-// Where the energy went in one hour of the simulation
+// Where the energy went in one hour of the simulation (all values in kWh)
 struct HourResult
 {
     int hour;
@@ -40,6 +39,7 @@ public:
                        const LoadProfile& load, int hours);
     const std::vector<HourResult>& getResults() const;
     bool checkBalance(double tolerance) const;
+    void clear();
 };
 
 #endif
