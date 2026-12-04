@@ -103,3 +103,22 @@ run_test_cases.sh             runs the test table cases
 data/                         sample input files
 docs/                         iteration reports (PDF), Excel project plan, meeting notes
 ```
+
+## AI Disclosure
+
+We used Claude, an AI assistant made by Anthropic, throughout this project.
+
+**What Claude helped with**
+- **Data:** generated the sample sunlight and demand files and the faulty test files with a short script. The data is synthetic, not measured, and was checked against published averages (U.S. EIA household use and NREL solar irradiance).
+- **Design and planning:** suggested the file structure, class design, and task breakdown, and explained how each part works.
+- **Documents:** drafted the iteration reports, the test table, the Excel project plan, the presentation slides, and this README.
+- **Process:** walked us through setting up Git and GitHub, using branches, opening pull requests, and reviewing each other's work.
+
+**What we did**
+- Decided on the project, its scope, and the features to include.
+- Wrote the code for our own files, built it, and ran it.
+- Ran every test case and confirmed that the results matched what we expected.
+- Reviewed and merged each other's pull requests.
+- Checked the reports and slides for accuracy and edited them to reflect our own work.
+
+All code was built and tested by us before being merged, and we are responsible for its correctness.
