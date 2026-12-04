@@ -111,7 +111,6 @@ We used Claude, an AI assistant made by Anthropic, throughout this project.
 **What Claude helped with**
 - **Data:** generated the sample sunlight and demand files and the faulty test files with a short script. The data is synthetic, not measured, and was checked against published averages (U.S. EIA household use and NREL solar irradiance).
 - **Design and planning:** suggested the file structure, class design, and task breakdown, and explained how each part works.
-- **Documents:** drafted the iteration reports, the test table, the Excel project plan, the presentation slides, and this README.
 - **Process:** walked us through setting up Git and GitHub, using branches, opening pull requests, and reviewing each other's work.
 
 **What we did**
