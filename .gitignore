@@ -1,3 +1,5 @@
 solar_sim
 *.o
 .vscode/
+results.csv
+test_results.txt
