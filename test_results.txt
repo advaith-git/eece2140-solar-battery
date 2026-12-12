@@ -1,0 +1,228 @@
+===== TC1  T1 load sunny file =====
+Enter sunlight CSV file (example: data/sunlight_sunny.csv): Error: Could not open file data/sunlight_sunny.csv.
+Goodbye.
+
+===== TC2  T1 file does not exist =====
+Enter sunlight CSV file (example: data/sunlight_sunny.csv): Error: Could not open file data/nope.csv.
+Goodbye.
+
+===== TC3  T1 number followed by text =====
+Enter sunlight CSV file (example: data/sunlight_sunny.csv): Error: Line 3: missing or non-numeric value.
+Goodbye.
+
+===== TC4  T2 load demand file =====
+Enter demand CSV file (example: data/demand_typical.csv): Error: Could not open file data/demand_typical.csv.
+Goodbye.
+
+===== TC5  T2 file under 24 hours =====
+Enter demand CSV file (example: data/demand_typical.csv): Error: File has 3 hours. At least 24 are needed.
+Goodbye.
+
+===== TC6  T3 panel 20 m^2 at 20% =====
+Enter sunlight CSV file (example: data/sunlight_sunny.csv): Error: Could not open file data/sunlight_sunny.csv.
+Enter panel area in m^2 (1 to 200): Enter panel efficiency in % (5 to 30): Solar panel: 20 m^2 at 20% efficiency, 0 hours of sunlight loaded
+Load sunlight data (option 1) to see hourly output.
+Goodbye.
+
+===== TC7  T3 negative and text input =====
+Enter panel area in m^2 (1 to 200): Please enter a number from 1 to 200.
+Enter panel area in m^2 (1 to 200): Please enter a number from 1 to 200.
+Enter panel area in m^2 (1 to 200): Enter panel efficiency in % (5 to 30): Solar panel: 20 m^2 at 20% efficiency, 0 hours of sunlight loaded
+Load sunlight data (option 1) to see hourly output.
+Goodbye.
+
+===== TC8  T4 battery 13.5, 10, 5 =====
+Enter battery capacity in kWh (1 to 100): Enter minimum charge in % (0 to 50): Enter max charge/discharge rate in kW (0.5 to 50): Battery: 13.5 kWh capacity, 1.35 kWh minimum, 5 kW max rate
+Goodbye.
+
+===== TC9  T4 minimum charge out of range =====
+Enter battery capacity in kWh (1 to 100): Enter minimum charge in % (0 to 50): Please enter a number from 0 to 50.
+Enter minimum charge in % (0 to 50): Enter max charge/discharge rate in kW (0.5 to 50): Battery: 13.5 kWh capacity, 1.35 kWh minimum, 5 kW max rate
+Goodbye.
+
+===== TC10 T5 sunny day =====
+Enter sunlight CSV file (example: data/sunlight_sunny.csv): Error: Could not open file data/sunlight_sunny.csv.
+Enter demand CSV file (example: data/demand_typical.csv): Error: Could not open file data/demand_typical.csv.
+Load sunlight data (option 1) and demand data (option 2) first.
+Goodbye.
+
+===== TC11 T5 run before loading =====
+Load sunlight data (option 1) and demand data (option 2) first.
+Goodbye.
+
+===== TC12 T5 cloudy day =====
+Enter sunlight CSV file (example: data/sunlight_sunny.csv): Error: Could not open file data/sunlight_cloudy.csv.
+Enter demand CSV file (example: data/demand_typical.csv): Error: Could not open file data/demand_typical.csv.
+Load sunlight data (option 1) and demand data (option 2) first.
+Goodbye.
+
+===== TC13 T6 7-day run =====
+Enter sunlight CSV file (example: data/sunlight_sunny.csv): Error: Could not open file data/sunlight_week.csv.
+Enter demand CSV file (example: data/demand_typical.csv): Loaded 168 hours of demand data, 211.45 kWh total.
+The 7-day run needs 168 hours of sunlight and demand data.
+Load data/sunlight_week.csv (option 1) and data/demand_week.csv (option 2).
+Goodbye.
+
+===== TC14 T6 only 24 hours loaded =====
+Enter sunlight CSV file (example: data/sunlight_sunny.csv): Error: Could not open file data/sunlight_sunny.csv.
+Enter demand CSV file (example: data/demand_typical.csv): Error: Could not open file data/demand_typical.csv.
+The 7-day run needs 168 hours of sunlight and demand data.
+Load data/sunlight_week.csv (option 1) and data/demand_week.csv (option 2).
+Goodbye.
+
+===== TC15 T7 summary after sunny run =====
+Enter sunlight CSV file (example: data/sunlight_sunny.csv): Error: Could not open file data/sunlight_sunny.csv.
+Enter demand CSV file (example: data/demand_typical.csv): Error: Could not open file data/demand_typical.csv.
+Load sunlight data (option 1) and demand data (option 2) first.
+Run a simulation first (option 5 or 6).
+Goodbye.
+
+===== TC16 T7 summary before any run =====
+Run a simulation first (option 5 or 6).
+Goodbye.
+
+===== TC17 T7 summary after loading new data =====
+Enter sunlight CSV file (example: data/sunlight_sunny.csv): Error: Could not open file data/sunlight_sunny.csv.
+Enter demand CSV file (example: data/demand_typical.csv): Error: Could not open file data/demand_typical.csv.
+Load sunlight data (option 1) and demand data (option 2) first.
+Enter sunlight CSV file (example: data/sunlight_sunny.csv): Error: Could not open file data/sunlight_cloudy.csv.
+Run a simulation first (option 5 or 6).
+Goodbye.
+
+===== TC18 T8 save results =====
+Enter sunlight CSV file (example: data/sunlight_sunny.csv): Error: Could not open file data/sunlight_sunny.csv.
+Enter demand CSV file (example: data/demand_typical.csv): Error: Could not open file data/demand_typical.csv.
+Load sunlight data (option 1) and demand data (option 2) first.
+Run a simulation first (option 5 or 6).
+Please enter a number from the menu.
+Goodbye.
+
+TC18 line count of /tmp/tc18_results.csv: 
+
+===== TC19 T8 folder does not exist =====
+Enter sunlight CSV file (example: data/sunlight_sunny.csv): Error: Could not open file data/sunlight_sunny.csv.
+Enter demand CSV file (example: data/demand_typical.csv): Error: Could not open file data/demand_typical.csv.
+Load sunlight data (option 1) and demand data (option 2) first.
+Run a simulation first (option 5 or 6).
+Please enter a number from the menu.
+Goodbye.
+
+===== TC20 T9 compare 5 and 20 kWh =====
+Enter sunlight CSV file (example: data/sunlight_sunny.csv): Error: Could not open file data/sunlight_sunny.csv.
+Enter demand CSV file (example: data/demand_typical.csv): Error: Could not open file data/demand_typical.csv.
+Load sunlight data (option 1) and demand data (option 2) first.
+Load sunlight data (option 1) and demand data (option 2) first.
+Invalid option. Choose 0 to 10.
+Goodbye.
+
+===== TC21 T9 same capacity twice =====
+Enter sunlight CSV file (example: data/sunlight_sunny.csv): Error: Could not open file data/sunlight_sunny.csv.
+Enter demand CSV file (example: data/demand_typical.csv): Error: Could not open file data/demand_typical.csv.
+Load sunlight data (option 1) and demand data (option 2) first.
+SolarPanel tests
+  PASS  zero sunlight gives zero energy
+  PASS  1000 W/m^2 on 10 m^2 at 20% gives 2 kWh
+  PASS  total energy adds every hour
+Battery tests
+  PASS  charge stops at capacity
+  PASS  discharge stops at minimum charge
+  PASS  charge is limited by max rate
+LoadProfile tests
+  PASS  demandAt returns the stored value
+  PASS  total demand adds every hour
+  PASS  hour out of range returns 0
+EnergyManager tests
+  PASS  run refuses more hours than loaded
+  PASS  extra solar charges battery up to the rate limit
+  PASS  shortfall uses battery first, then grid
+  PASS  energy in equals energy out every hour
+Report tests
+  PASS  totals add every hour
+  PASS  CSV has a header and one row per hour
+  PASS  CSV to a missing folder is refused
+Input reader tests
+  PASS  valid 24-hour file loads
+  PASS  negative value is rejected
+  PASS  number followed by text is rejected
+19 of 19 tests passed.
+SolarPanel tests
+  PASS  zero sunlight gives zero energy
+  PASS  1000 W/m^2 on 10 m^2 at 20% gives 2 kWh
+  PASS  total energy adds every hour
+Battery tests
+  PASS  charge stops at capacity
+  PASS  discharge stops at minimum charge
+  PASS  charge is limited by max rate
+LoadProfile tests
+  PASS  demandAt returns the stored value
+  PASS  total demand adds every hour
+  PASS  hour out of range returns 0
+EnergyManager tests
+  PASS  run refuses more hours than loaded
+  PASS  extra solar charges battery up to the rate limit
+  PASS  shortfall uses battery first, then grid
+  PASS  energy in equals energy out every hour
+Report tests
+  PASS  totals add every hour
+  PASS  CSV has a header and one row per hour
+  PASS  CSV to a missing folder is refused
+Input reader tests
+  PASS  valid 24-hour file loads
+  PASS  negative value is rejected
+  PASS  number followed by text is rejected
+19 of 19 tests passed.
+Goodbye.
+
+===== TC22 T10 class tests =====
+SolarPanel tests
+  PASS  zero sunlight gives zero energy
+  PASS  1000 W/m^2 on 10 m^2 at 20% gives 2 kWh
+  PASS  total energy adds every hour
+Battery tests
+  PASS  charge stops at capacity
+  PASS  discharge stops at minimum charge
+  PASS  charge is limited by max rate
+LoadProfile tests
+  PASS  demandAt returns the stored value
+  PASS  total demand adds every hour
+  PASS  hour out of range returns 0
+EnergyManager tests
+  PASS  run refuses more hours than loaded
+  PASS  extra solar charges battery up to the rate limit
+  PASS  shortfall uses battery first, then grid
+  PASS  energy in equals energy out every hour
+Report tests
+  PASS  totals add every hour
+  PASS  CSV has a header and one row per hour
+  PASS  CSV to a missing folder is refused
+Input reader tests
+  PASS  valid 24-hour file loads
+  PASS  negative value is rejected
+  PASS  number followed by text is rejected
+19 of 19 tests passed.
+Goodbye.
+
+===== TC23 Menu letters =====
+Please enter a number from the menu.
+Goodbye.
+
+===== TC24 Menu number out of range =====
+Invalid option. Choose 0 to 10.
+Goodbye.
+
+===== TC25 Input ends at a number prompt =====
+Enter panel area in m^2 (1 to 200): 
+Input ended. Exiting.
+
+===== TC26 Combined 7-day run, summary, save =====
+Enter sunlight CSV file (example: data/sunlight_sunny.csv): Error: Could not open file data/sunlight_week.csv.
+Enter demand CSV file (example: data/demand_typical.csv): Loaded 168 hours of demand data, 211.45 kWh total.
+Enter battery capacity in kWh (1 to 100): Enter minimum charge in % (0 to 50): Enter max charge/discharge rate in kW (0.5 to 50): Battery: 10 kWh capacity, 1 kWh minimum, 5 kW max rate
+The 7-day run needs 168 hours of sunlight and demand data.
+Load data/sunlight_week.csv (option 1) and data/demand_week.csv (option 2).
+Run a simulation first (option 5 or 6).
+Run a simulation first (option 5 or 6).
+Please enter a number from the menu.
+Goodbye.
+
+TC26 line count of /tmp/tc26_week.csv: 
